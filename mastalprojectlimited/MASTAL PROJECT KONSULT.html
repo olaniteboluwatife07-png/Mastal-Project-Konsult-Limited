@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Mastal Project Konsult Limited</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    line-height:1.6;
+    color:#333;
+}
+
+#chatbot button{
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #b3ecff,
+        #4fc3f7,
+        #87cefa
+    );
+
+    color: #001f4d;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+
+    box-shadow:
+        0 0 10px #4fc3f7,
+        0 0 20px #87cefa,
+        0 0 30px #b3ecff;
+
+    animation: sparkle 2s infinite;
+}
+
+@keyframes sparkle{
+    0%{
+        box-shadow:
+            0 0 10px #4fc3f7,
+            0 0 20px #87cefa;
+    }
+
+    50%{
+        box-shadow:
+            0 0 20px #ffffff,
+            0 0 40px #4fc3f7,
+            0 0 60px #87cefa;
+    }
+
+    100%{
+        box-shadow:
+            0 0 10px #4fc3f7,
+            0 0 20px #87cefa;
+    }
+}
+
+header{
+    background:#001f4d;
+    color:white;
+    padding:15px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+#slider{
+
+    width:100%;
+
+    overflow:hidden;
+
+    position:relative;
+}
+
+.slides{
+
+    display:none;
+}
+
+.slides img{
+
+    width:100%;
+
+    height:500px;
+
+    object-fit:cover;
+}
+
+.fade{
+
+    animation-name:fade;
+
+    animation-duration:1.5s;
+}
+
+@keyframes fade{
+
+    from{opacity:.4;}
+
+    to{opacity:1;}
+}
+
+.logo-container{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.company-logo{
+    width:80px;
+    height:auto;
+}
+
+.niqs-logo{
+    width:70px;
+    height:auto;
+}
+
+.logo-container img{
+    border-radius:8px;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:20px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.hero{
+    background:linear-gradient(rgba(0,31,77,0.7), rgba(0,31,77,0.7)),
+    url('https://images.unsplash.com/photo-1504307651254-35680f356dfd');
+    background-size:cover;
+    background-position:center;
+    color:white;
+    text-align:center;
+    padding:120px 20px;
+}
+
+.hero h1{
+    font-size:50px;
+}
+
+.hero p{
+    font-size:22px;
+    margin-top:15px;
+}
+
+.btn{
+    display:inline-block;
+    background:#4fc3f7;
+    color:#001f4d;
+    padding:12px 25px;
+    margin-top:20px;
+    text-decoration:none;
+    font-weight:bold;
+    border-radius:5px;
+}
+
+section{
+    padding:60px 50px;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:40px;
+    color:#001f4d;
+}
+
+.about{
+    background:#f5f8fc;
+}
+
+.ceo{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:30px;
+}
+
+.ceo img{
+    width:300px;
+    border-radius:10px;
+}
+
+#vision-mission{
+    background: linear-gradient(
+        135deg,
+        #ffffff 0%,
+        #d6f0ff 20%,
+        #87ceeb 40%,
+        #4fc3f7 60%,
+        #1e90ff 80%,
+        #001f4d 100%
+    );
+
+    padding: 60px;
+    margin: 20px;
+    border-radius: 15px;
+    color: #001f4d;
+}
+
+#vision-mission h2{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+#vision-mission h3{
+    color:#001f4d;
+    margin-top:20px;
+}
+
+#vision-mission p,
+#vision-mission li{
+    font-size:18px;
+    line-height:1.8;
+}
+
+#staff-portal{
+    font-family: Arial, sans-serif;
+    margin:0;
+    padding:20px;
+    background:linear-gradient(
+        270deg,
+        #ffffff,
+        #dff6ff,
+        #87cefa,
+        #4fc3f7,
+        #1e90ff,
+        #001f4d
+    );
+    background-size:800% 800%;
+    animation:movingBlue 15s ease infinite;
+}
+
+@keyframes movingBlue{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.login-box{
+    max-width:500px;
+    margin:100px auto;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+}
+
+.dashboard{
+    display:none;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,0.1);
+}
+
+input, textarea{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    box-sizing:border-box;
+}
+
+button{
+    background:#001f4d;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1e90ff;
+}
+
+h1,h2{
+    color:#001f4d;
+}
+
+
+.services{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.service-box{
+    background:#f5f5f5;
+    padding:25px;
+    border-left:5px solid #4fc3f7;
+    border-radius:5px;
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+}
+
+.gallery img{
+    width:100%;
+    border-radius:8px;
+}
+
+#blog{
+    background: linear-gradient(
+        135deg,
+        #001f4d,
+        #003b73,
+        #4fc3f7,
+        #ffffff
+    );
+
+    padding: 50px;
+    margin: 20px;
+    border-radius: 10px;
+}
+
+#blog h2{
+    text-align: center;
+    color: #001f4d;
+    margin-bottom: 30px;
+}
+
+.blog-post{
+    background: rgba(255,255,255,0.85);
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+.blog-post h3{
+    color: #001f4d;
+}
+
+.blog-post a{
+    display: inline-block;
+    margin-top: 10px;
+    background: #001f4d;
+    color: white;
+    padding: 8px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+#newsletter-articles{
+
+background: linear-gradient(
+    270deg,
+    #ffffff,
+    #dff6ff,
+    #87cefa,
+    #4fc3f7,
+    #1e90ff,
+    #001f4d,
+    #4fc3f7,
+    #ffffff
+);
+
+background-size: 800% 800%;
+
+animation: movingBlue 15s ease infinite;
+
+padding:60px;
+
+margin:20px;
+
+border-radius:20px;
+
+box-shadow:
+    0 0 20px #87cefa,
+    0 0 40px #4fc3f7,
+    0 0 60px #1e90ff;
+
+}
+
+@keyframes movingBlue{
+
+0%{
+    background-position:0% 50%;
+}
+
+50%{
+    background-position:100% 50%;
+}
+
+100%{
+    background-position:0% 50%;
+}
+
+}
+
+.news-item{
+
+background:rgba(255,255,255,0.95);
+
+padding:30px;
+
+margin-bottom:25px;
+
+border-radius:15px;
+
+box-shadow:
+    0 0 15px #87cefa,
+    0 0 25px #4fc3f7;
+
+}
+
+.news-item:hover{
+
+transform:translateY(-5px);
+
+transition:0.4s;
+
+box-shadow:
+    0 0 25px #ffffff,
+    0 0 40px #87cefa,
+    0 0 60px #4fc3f7;
+
+}
+
+.news-item img{
+
+width:100%;
+
+max-width:400px;
+
+display:block;
+
+margin:auto;
+
+border-radius:15px;
+
+box-shadow:
+    0 0 15px #4fc3f7,
+    0 0 30px #87cefa;
+
+}
+
+.news-category{
+
+display:inline-block;
+
+background:white;
+
+padding:12px 22px;
+
+margin:5px;
+
+border-radius:25px;
+
+font-weight:bold;
+
+box-shadow:
+    0 0 10px #4fc3f7,
+    0 0 20px #87cefa;
+
+}
+
+.sparkle-banner{
+
+text-align:center;
+
+font-size:22px;
+
+font-weight:bold;
+
+color:#ffffff;
+
+animation:glitter 1.5s infinite;
+
+}
+
+@keyframes glitter{
+
+0%{
+    text-shadow:
+        0 0 5px #ffffff,
+        0 0 10px #87cefa;
+}
+
+50%{
+    text-shadow:
+        0 0 20px #ffffff,
+        0 0 40px #4fc3f7,
+        0 0 60px #87cefa;
+}
+
+100%{
+    text-shadow:
+        0 0 5px #ffffff,
+        0 0 10px #87cefa;
+}
+
+}
+
+.fade-in{
+
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+#Comments, #share{
+    background: linear-gradient(
+        135deg,
+        #001f4d
+        #003b73
+        #4fc3f7
+        #ffffff
+    );
+    padding : 50px;
+    text-align : center;
+    border-radius : 10px;
+    margin: 20px;
+}
+
+#comments h2,
+#share h2{
+    color: #001f4d;
+}
+#comments input,
+#comments textarea{
+    width:80%;
+    max-width: 600px;
+    padding:12px;
+    border: none;
+    border-radius: 5px;
+}
+#comments button{
+    background: #001f4d;
+    color:white;
+    padding: 12px 25px;
+    border-radius: 5px ;
+    cursor: pointer;
+}
+
+#share a{
+    display:inline-block;
+    background : #001f4d;
+    color: white;
+    padding : 10px 20px;
+    margin: 5px;
+    text-decoration: none;
+    border-radius : 5px;
+}
+
+.contact{
+    background:#001f4d;
+    color:white;
+}
+
+.contact p{
+    margin:10px 0;
+}
+
+footer{
+    background: linear-gradient(
+        135deg,
+        #001f4d,
+        #003b73,
+        #4fc3f7,
+        #ffffff
+    );
+
+    text-align:center;
+    padding:40px;
+    color:#001f4d;
+    margin-top:30px;
+}
+
+footer h3{
+    margin-bottom:10px;
+}
+
+footer p{
+    margin:8px 0;
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+<div class="logo-container">
+
+    <img src="c:\Users\USER\Desktop\mastalprojectlimited\logo.jpeg"
+         alt="logo"
+         class="company-logo">
+
+    <img src="c:\Users\USER\Desktop\mastalprojectlimited\niqs.jpg"
+         alt="niqs"
+         class="niqs-logo">
+
+</div>
+
+<div class="logo">Mastal Project Konsult Ltd</div>
+
+<nav>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About Us</a></li>
+<li><a href="#vision-mission">vision-mission</a></li>
+<li><a href="#staff-portal">staff portal</a></li>
+<li><a href="#Core Value">Core Value</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#newsletter-article">newsletter</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<section id="slider">
+
+    <div class="slides fade">
+        <img src="c:\Users\USER\Desktop\mastalprojectlimited\construction 1.jpg" alt="Construction Project">
+    </div>
+
+    <div class="slides fade">
+        <img src="c:\Users\USER\Desktop\mastalprojectlimited\tractor.jpg" alt="Building Consultancy">
+    </div>
+
+    <div class="slides fade">
+        <img src="c:\Users\USER\Desktop\mastalprojectlimited\images.jpg" alt="Housing Development">
+    </div>
+
+</section>
+
+<section class="hero" id="home">
+<h1>MASTAL PROJECT KONSULT LIMITED</h1>
+<p>Building, Civil and Housing Development Consultants</p>
+<a href="#contact" class="btn">Contact Us</a>
+</section>
+
+<section class="about" id="about">
+<h2 class="section-title">About Us</h2>
+
+<p>
+Mastal Project Konsult Limited is a professional consultancy firm
+specializing in Building, Civil Engineering and Housing Development
+Consultancy. We provide innovative, cost-effective and sustainable
+solutions for construction and development projects throughout Nigeria.
+</p>
+
+<br><br>
+
+<div class="ceo">
+<img src="c:\Users\USER\Desktop\mastalprojectlimited\ceo.jpg.jpeg"><alt="CEO">
+
+<div>
+<h3>Chief Executive Officer</h3>
+
+<h2>Olanite Fẹmi Joseph</h2>
+
+<p><strong>B.Tech, M.Sc, MNIQS, RQS</strong></p>
+
+<br>
+
+<p>
+Mr. Olanite Fẹmi Joseph is an experienced Quantity Surveyor and
+Construction Consultant with extensive expertise in project cost
+management, quantity surveying, contract administration, project
+management and housing development consultancy.
+</p>
+
+</div>
+</div>
+</section>
+
+<section id="vision-mission">
+    <img src="c:\Users\USER\Desktop\mastalprojectlimited\vision-mission.jpg"
+     alt="Construction Consultants"
+     style="
+        width:100%;
+        max-height:400px;
+        object-fit:cover;
+        border-radius:15px;
+        margin-bottom:30px;
+     ">
+    <h2 class="section-title">Vision & Mission</h2>
+    <h3>Our Vision</h3>
+
+<p>
+To be a leading and trusted Quantity Surveying, Building, Civil Engineering,
+and Housing Consultancy firm, delivering innovative, cost-effective, and
+sustainable solutions that contribute to the development of communities and
+the construction industry in Nigeria and beyond.
+</p>
+
+<br>
+
+<h3>Our Mission</h3>
+
+<p>
+To provide professional consultancy services in quantity surveying,
+construction cost management, project management, building and civil
+engineering consultancy through integrity, excellence, innovation, and
+commitment to client satisfaction while ensuring quality, value for money,
+and timely project delivery.
+</p>
+</section>
+
+<section id="staff-portal">
+<div class="login-box" id="loginPage"><h2>🔒 Mastal Staff Portal</h2>
+
+<input type="text" id="staffName" placeholder="Enter Your Name">
+
+<input type="password" id="staffPassword" placeholder="Enter Staff Password">
+
+<br><br>
+
+<button onclick="login()">Login</button>
+
+<script>
+const staffAccounts={
+    "Boluwatife":"mastal2",
+    "Angela":"mastal2",
+    "Femi":"mastal2",
+    "Bayo":"mastal2"
+    };
+    function login() {
+        let name =
+    document.getElementById("name").value;
+        let password =
+    document.getElementById("password").value;
+
+        if (staffAccounts[name] && staffAccounts[name] === password) {
+            alert("Access Granted");
+        }else{
+            alert("Invalid Name or Password");
+        }
+    }
+</script>
+
+</div><div class="dashboard" id="dashboard"><h1>🏢 Mastal Project Konsult Limited</h1>
+
+<div class="card">
+
+    <h2>📢 CEO Message Board</h2>
+
+    <p>
+        Welcome to a new month of excellence,
+        professionalism and successful project delivery.
+    </p>
+
+    <textarea placeholder="CEO can post a new message here"></textarea>
+
+<br><br>
+
+    <button onclick="addComment()">post</button>
+
+    <div id="post"></div>
+
+</div>
+
+<div class="card">
+
+    <h2>📋 COO Message Board</h2>
+
+    <p>
+        All project reports should be submitted before Friday.
+    </p>
+
+    <textarea placeholder="COO can post a new message here"></textarea>
+
+<br><br>
+
+    <button onclick="addComment()">send</button>
+
+    <div id="send"></div>
+
+</div>
+
+<div class="card">
+
+    <h2>📰 Company News</h2>
+
+    <ul>
+        <li>New Housing Development Project Approved.</li>
+        <li>Staff Training Programme Scheduled.</li>
+        <li>Site Inspection Coming Soon.</li>
+    </ul>
+
+</div>
+
+<div class="card">
+
+    <h2>📂 Current Projects</h2>
+
+    <ul>
+        <li>lead city university</li>
+        <li>shagamu</li>
+    </ul>
+
+</div>
+
+<div class="card">
+
+    <h2>📄 Submitted Reports</h2>
+
+    <textarea placeholder="Paste report summary here"></textarea>
+
+<br><br>
+
+    <button onclick="addComment()">submit</button>
+
+    <div id="submit"></div>
+
+</div>
+
+<div class="card">
+
+    <h2>💬 Staff Discussion Board</h2>
+
+    <textarea id="commentBox" placeholder="Write your comment here"></textarea>
+
+    <br><br>
+
+    <button onclick="addComment()">Post Comment</button>
+
+    <div id="comments"></div>
+
+</div>
+
+<div class="card">
+
+    <h2>📅 Upcoming Events</h2>
+
+    <ul>
+        <li>Monthly Staff Meeting</li>
+        <li>Project Review Session</li>
+        <li>Safety Training Workshop</li>
+    </ul>
+
+</div>
+
+<div class="card">
+
+    <h2>📁 Company Documents</h2>
+
+    <p>Contracts, policies and templates can be placed here.</p>
+
+</div>
+
+<button onclick="logout()">🚪 Logout</button>
+
+</div><script>
+
+function login(){
+
+    let password =
+    document.getElementById("staffPassword").value;
+
+    if(password === "mastal2"){
+
+        document.getElementById("loginPage").style.display = "none";
+
+        document.getElementById("dashboard").style.display = "block";
+
+    }else{
+
+        alert("Incorrect Password");
+
+    }
+}
+
+function logout(){
+
+    location.reload();
+
+}
+
+function addComment(){
+
+    let comment =
+    document.getElementById("commentBox").value;
+
+    if(comment !== ""){
+
+        document.getElementById("comments").innerHTML +=
+        "<p><strong>Staff:</strong> " + comment + "</p>";
+
+        document.getElementById("commentBox").value = "";
+
+    }
+}
+
+</script>
+</section>
+
+<section id="Core Value">
+    <h2 class="section-title">Core Value</h2>
+    <h3>Our Core Values</h3>
+
+<ul>
+    <li><strong>Integrity:</strong> We uphold honesty and professionalism in all our dealings.</li>
+
+    <li><strong>Excellence:</strong> We strive for the highest standards in every project.</li>
+
+    <li><strong>Innovation:</strong> We embrace modern solutions and best practices.</li>
+
+    <li><strong>Accountability:</strong> We take responsibility for our commitments and results.</li>
+
+    <li><strong>Client Satisfaction:</strong> We place our clients' needs at the center of our services.</li>
+
+    <li><strong>Sustainability:</strong> We promote environmentally responsible development.</li>
+</ul>
+</section>
+
+<section id="services">
+<h2 class="section-title">Our Services</h2>
+
+<div class="services">
+
+<div class="service-box">
+<h3>Quantity Surveying</h3>
+<p>Cost estimation, budgeting and financial control.</p>
+</div>
+
+<div class="service-box">
+<h3>Building Consultancy</h3>
+<p>Professional advice and supervision for building projects.</p>
+</div>
+
+<div class="service-box">
+<h3>Civil Engineering Consultancy</h3>
+<p>Roads, drainage and infrastructure consultancy services.</p>
+</div>
+
+<div class="service-box">
+<h3>Housing Development</h3>
+<p>Residential and estate development consultancy.</p>
+</div>
+
+<div class="service-box">
+<h3>Project Management</h3>
+<p>Planning, monitoring and successful project delivery.</p>
+</div>
+
+<div class="service-box">
+<h3>Contract Administration</h3>
+<p>Tender documentation and contract management.</p>
+</div>
+
+</div>
+</section>
+
+<section id="gallery">
+<h2 class="section-title">Project Gallery</h2>
+
+<div class="gallery">
+
+<img src="https://images.unsplash.com/photo-1503387762-592deb58ef4" alt="">
+<img src="https://images.unsplash.com/photo-1489515217757-5fd1be406fef" alt="">
+<img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5" alt="">
+<img src="https://images.unsplash.com/photo-1509395176047-4a66953fd231" alt="">
+<img src="c:\Users\USER\Desktop\mastalprojectlimited\construction mat.jpg" alt="">
+<img src="c:\Users\USER\Desktop\mastalprojectlimited\blue print.jpg" alt="">
+<img src="c:\Users\USER\Desktop\mastalprojectlimited\blue print 2.jpg" alt="">
+<img src="c:\Users\USER\Desktop\mastalprojectlimited\construction 1.jpg" alt="">
+<img scr="c:\Users\USER\Desktop\mastalprojectlimited\tractor.jpg" alt="">
+<img scr="c:\Users\USER\Desktop\mastalprojectlimited\niqs.jpg" alt="">
+<img scr="c:\Users\USER\Desktop\mastalprojectlimited\logo.jpeg" alt="">
+
+</div>
+
+</section>
+
+<section id="blog">
+
+    <h2>Company Blog</h2>
+
+    <div class="blog-post">
+
+        <h3>Importance of Quantity Surveying in Construction Projects</h3>
+
+        <p>
+            Quantity surveying helps clients achieve value for money by
+            controlling project costs from conception to completion.
+        </p>
+
+
+    </div>
+
+    <div class="blog-post">
+
+        <h3>Key Factors for Successful Housing Development</h3>
+
+        <p>
+            Proper planning, budgeting, and professional supervision are
+            essential for successful housing projects.
+        </p>
+
+
+    </div>
+
+    <div class="blog-post">
+
+        <h3>Why Professional Project Management Matters</h3>
+
+        <p>
+            Effective project management ensures timely delivery,
+            quality control, and cost efficiency.
+        </p>
+
+
+    </div>
+
+</section>
+
+<section id="newsletter-articles" class="fade-in"><h2>📰 Mastal Business Times</h2>
+
+<div class="sparkle-banner">
+    ✨ Excellence ✨ Innovation ✨ Integrity ✨ Professionalism ✨
+</div>
+
+<p class="news-intro">
+    Welcome to Mastal Business Times, the official newsletter of
+    Mastal Project Konsult Limited. Subscribe below to access CEO
+    messages, project updates, company news, construction insights,
+    and quantity surveying articles.
+</p>
+
+<!-- SUBSCRIPTION AREA -->
+
+<div id="subscribeArea">
+
+    <input
+        type="email"
+        id="subscriberEmail"
+        placeholder="Enter your email address">
+
+    <button onclick="subscribeNewsletter()">
+        Subscribe To Newsletter
+    </button>
+
+</div>
+
+<!-- NEWS CATEGORIES -->
+
+<div class="news-categories">
+
+    <span class="news-category">CEO Messages</span>
+
+    <span class="news-category">Project Updates</span>
+
+    <span class="news-category">Construction News</span>
+
+    <span class="news-category">Quantity Surveying Insights</span>
+
+</div>
+
+<!-- ARTICLE 1 -->
+
+<div class="news-item">
+
+    <img src="c:\Users\USER\Desktop\mastalprojectlimited\ceo.jpg.jpeg" alt="CEO Olanite Fẹmi Joseph">
+
+    <h3>
+        CEO Leads Mastal Project Konsult Limited to Greater Success
+    </h3>
+
+    <p>
+        Olanite Fẹmi Joseph, B.Tech, M.Sc, MNIQS, RQS, continues
+        to provide leadership and professional excellence as the
+        Chief Executive Officer of Mastal Project Konsult Limited.
+    </p>
+
+    <p>
+        Through his expertise as a Quantity Surveyor and Construction
+        Consultant, he has helped numerous clients achieve value for
+        money, effective project delivery and sustainable development.
+    </p>
+
+    <p>
+        His commitment to professionalism, integrity, innovation and
+        client satisfaction has positioned Mastal Project Konsult
+        Limited as a trusted consultancy firm in the areas of
+        quantity surveying, project management, building consultancy,
+        civil engineering consultancy and housing development.
+    </p>
+
+    <p>
+        The company remains committed to delivering high-quality
+        consultancy services that contribute positively to the
+        construction industry in Nigeria and beyond.
+    </p>
+
+</div>
+
+<!-- ARTICLE 2 -->
+
+<div class="news-item">
+
+    <h3>
+        Why Quantity Surveying Is Important in Construction
+    </h3>
+
+    <p>
+        Quantity surveying plays a vital role in the successful
+        execution of construction projects. It ensures that projects
+        are properly budgeted, monitored and delivered within cost.
+    </p>
+
+    <p>
+        At Mastal Project Konsult Limited, we help clients manage
+        construction costs, prepare bills of quantities and ensure
+        value for money throughout the life cycle of every project.
+    </p>
+
+</div>
+
+<!-- ADD NEW ARTICLES BELOW THIS LINE -->
+
+<!--
+
+COPY THIS BLOCK TO ADD NEW NEWSLETTER ARTICLES
+-->
+
+<div class="news-item">
+<form>
+     
+    <img src="c:\Users\USER\Desktop\mastalprojectlimited\land.jpg" alt="News Image">
+
+
+    <input type="text" placeholder="Title of your Article"requir><b requir><br>
+    
+<input type="text" placeholder="First paragraph of the article"requir><b requir><br>
+
+<input type="text" placeholder="Second paragraph of the article."requir><b requir><br>
+
+<br><br>
+
+    <button onclick="addComment()">Post </button>
+
+    <div id="posts"></div>
+
+</div>
+
+</form>
+
+</section>
+
+<section id="comments">
+    <h2>Leave a comment</h2>
+
+    <form>
+        <input type="text" placeholder="Your name" required><br><br>
+
+        <input type="email" placeholder="Your Email"required><br><br>
+
+        <textarea rows="5" placeholder="write your comment here..."required></textarea><br><br>
+
+<br><br>
+
+    <button onclick="addComment()">Post Comment</button>
+
+    <div id="comments"></div>
+
+    </form>
+</section>
+
+<section id="share">
+    <h2>Share our Website</h2>
+
+    <a href="https://www.facebook.com/sharer/sharer.php?u=https://mastalprojectkonsult.com" target="blank">
+        share on facebook
+    </a>
+
+    <br><br>
+
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://mastalprojectkonsult.com" target="blank">
+        share on linkedIn
+    </a>
+
+    <br><br>
+
+    <a href="https://wa.me/?text=visit%20our%20website%20https://mastalprojectkonsult.com" target="blank">
+        share on Whatsapp
+    </a>
+</section>
+
+<section id="quote">
+
+    <h2>Request a Quote</h2>
+
+    <form>
+
+        <input type="text" placeholder="Full Name" required>
+
+        <input type="email" placeholder="Email Address" required>
+
+        <input type="tel" placeholder="Phone Number" required>
+
+        <textarea placeholder="Describe Your Project"></textarea>
+
+        <button type="submit">Request Quote</button>
+
+    </form>
+
+</section>
+
+<section class="contact" id="contact">
+<h2 class="section-title" style="color:white;">Contact Us</h2>
+
+<p><strong>Address:</strong><br>
+427 Lagos-Abeokuta Expressway,<br>
+Agege, Lagos State, Nigeria
+</p>
+
+<p><strong>Phone:</strong><br>
+08037179651<br>
+08036320977<br>
+01-4711492
+</p>
+
+<p><strong>Email:</strong><br>
+mastalprojectkonsult@yahoo.com
+</p>
+
+</section>
+
+
+<footer>
+
+    <h3>Mastal Project Konsult Limited</h3>
+
+    <p>
+        Building, Civil & Housing Development Consultants
+    </p>
+
+    <p>
+        427 Lagos-Abeokuta Expressway,
+        Agege, Lagos State, Nigeria
+    </p>
+
+    <p>
+        Phone: 08037179651 | 08036320977 | 01-4711492
+    </p>
+
+    <p>
+        Email: mastalprojectkonsult@yahoo.com
+    </p>
+
+    <p>
+        CEO: Olanite Fẹmi Joseph, B.Tech, M.Sc, MNIQS, RQS
+    </p>
+
+    <hr>
+
+    <p>
+        © 2026 Mastal Project Konsult Limited. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+</body>
+
+
+<div id="chatbot">
+    <button onclick="openChat()">💬 Chat With Us</button>
+</div>
+
+<script>
+function openChat() {
+    let question = prompt("Ask Mastal Project Konsult a question:");
+
+    if(question){
+        let answer = "Thank you for contacting Mastal Project Konsult Limited. Please call 08037179651 or email mastalprojectkonsult@yahoo.com for detailed assistance.";
+
+        if(question.toLowerCase().includes("service")){
+            answer = "We provide Quantity Surveying, Building Consultancy, Civil Engineering Consultancy, Housing Development, Project Management and Contract Administration.";
+        }
+
+        if(question.toLowerCase().includes("address")){
+            answer = "427 Lagos-Abeokuta Expressway, Agege, Lagos State, Nigeria.";
+        }
+
+        if(question.toLowerCase().includes("phone")){
+            answer = "08037179651, 08036320977, 01-4711492.";
+        }
+
+        alert(answer);
+    }
+}
+</script>
+</html>
